@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber with Nurto Flashcards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #ff4fb8;
+    }
+
+    .card {
+      width: 400px;
+      height: 220px;
+      margin: 30px auto;
+      background: #1e293b;
+      border: 3px solid #ff4fb8;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      padding: 20px;
+      box-shadow: 0 0 20px #ff4fb8;
+    }
+
+    button {
+      background: #ff4fb8;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  .instructions {
+  color: #cbd5e1;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.feedback {
+  margin-top: 25px;
+}
+
+.feedback p {
+  color: #cbd5e1;
+}  
+  </style>
+</head>
+
+<body>
+
+<h1>Cyber with Nurto Flashcards</h1>
+<p id="topic">Topic 1</p>
+<p class="instructions">
+  Click the card to flip to the answer. Use Next and Previous to move through the flashcards.
+</p>
+<div class="card" onclick="flipCard()">
+  <p id="cardText">What is a server?</p>
+</div>
+
+<button onclick="previousCard()">Previous</button>
+<button onclick="nextCard()">Next</button>
+<div class="feedback">
+  <p>Was this flashcard helpful?</p>
+  <button onclick="giveFeedback('yes')">👍 Yes</button>
+  <button onclick="giveFeedback('no')">👎 No</button>
+  <p id="feedbackMessage"></p>
+</div>
+
+<script>
+  const cards = [
+  {
+    topic: "Networking Basics",
+    question: "What is a network?",
+    answer: "A group of connected devices that can share data, resources, and services."
+  },
+  {
+    topic: "Networking Basics",
+    question: "What is a node?",
+    answer: "Any device connected to a network, such as a computer, server, printer, or router."
+  },
+  {
+    topic: "Networking Basics",
+    question: "What is bandwidth?",
+    answer: "The maximum amount of data that can move through a network connection at one time."
+  },
+  {
+    topic: "Networking Basics",
+    question: "What is latency?",
+    answer: "The delay it takes for data to travel from one point to another."
+  },
+  {
+    topic: "Networking Basics",
+    question: "What is a LAN?",
+    answer: "A Local Area Network that connects devices in a small area like a home, school, or office."
+  },
+  {
+    topic: "Networking Basics",
+    question: "What is a WAN?",
+    answer: "A Wide Area Network that connects networks across large distances, like cities or countries."
+  },
+  {
+    topic: "IP Addressing",
+    question: "What is an IP address?",
+    answer: "A unique number used to identify a device on a network."
+  },
+  {
+    topic: "IP Addressing",
+    question: "What is IPv4?",
+    answer: "A 32-bit IP address format, usually written like 192.168.1.1."
+  },
+  {
+    topic: "IP Addressing",
+    question: "What is IPv6?",
+    answer: "A newer 128-bit IP address format created to provide many more addresses than IPv4."
+  },
+  {
+    topic: "IP Addressing",
+    question: "What is a private IP address?",
+    answer: "An IP address used inside a local network and not directly reachable from the internet."
+  },
+  {
+    topic: "IP Addressing",
+    question: "What is a public IP address?",
+    answer: "An IP address that can be reached over the internet."
+  },
+  {
+    topic: "IP Addressing",
+    question: "What is a subnet?",
+    answer: "A smaller section of a larger network used to organize and manage devices."
+  },
+  {
+    topic: "Network Devices",
+    question: "What is a router?",
+    answer: "A device that connects different networks and sends traffic between them."
+  },
+  {
+    topic: "Network Devices",
+    question: "What is a switch?",
+    answer: "A device that connects devices inside the same local network."
+  },
+  {
+    topic: "Network Devices",
+    question: "What is a modem?",
+    answer: "A device that connects a home or business network to an internet service provider."
+  },
+  {
+    topic: "Network Devices",
+    question: "What is an access point?",
+    answer: "A device that allows wireless devices to connect to a network."
+  },
+  {
+    topic: "Protocols",
+    question: "What is a protocol?",
+    answer: "A set of rules that devices follow to communicate over a network."
+  },
+  {
+    topic: "Protocols",
+    question: "What is TCP?",
+    answer: "A reliable protocol that checks data delivery and resends missing data if needed."
+  },
+  {
+    topic: "Protocols",
+    question: "What is UDP?",
+    answer: "A faster protocol that sends data without checking if every packet arrives."
+  },
+  {
+    topic: "Protocols",
+    question: "What is HTTP?",
+    answer: "A protocol used to load websites, but it does not encrypt traffic."
+  },
+  {
+    topic: "Protocols",
+    question: "What is HTTPS?",
+    answer: "A secure version of HTTP that encrypts website traffic."
+  },
+  {
+    topic: "DNS & Web",
+    question: "What is DNS?",
+    answer: "The system that translates domain names into IP addresses."
+  },
+  {
+    topic: "DNS & Web",
+    question: "What is a domain name?",
+    answer: "A human-readable website name, such as google.com."
+  },
+  {
+    topic: "DNS & Web",
+    question: "What is a DNS server?",
+    answer: "A server that helps translate domain names into IP addresses."
+  },
+  {
+    topic: "Security Basics",
+    question: "What is a firewall?",
+    answer: "A security system that controls allowed and blocked network traffic."
+  },
+  {
+    topic: "Security Basics",
+    question: "What is a VPN?",
+    answer: "A Virtual Private Network that creates an encrypted connection over the internet."
+  },
+  {
+    topic: "Security Basics",
+    question: "What is encryption?",
+    answer: "The process of turning readable data into protected unreadable data."
+  },
+  {
+    topic: "Scenario Practice",
+    question: "Scenario: A website will not load by name, but it loads by IP address. What is likely the issue?",
+    answer: "DNS is likely not working correctly."
+  },
+  {
+    topic: "Scenario Practice",
+    question: "Scenario: A video call is lagging and delayed. What network issue could cause this?",
+    answer: "High latency."
+  },
+  {
+    topic: "Scenario Practice",
+    question: "Scenario: A company wants to block unsafe traffic from entering its network. What device or tool should they use?",
+    answer: "A firewall."
+  }
+];
+
+let currentCard = 0;
+let flipped = false;
+
+function showCard() {
+  document.getElementById("topic").innerHTML = cards[currentCard].topic;
+  document.getElementById("cardText").innerHTML = cards[currentCard].question;
+  flipped = false;
+}
+
+function flipCard() {
+  if (!flipped) {
+    document.getElementById("cardText").innerHTML = cards[currentCard].answer;
+    flipped = true;
+  } else {
+    document.getElementById("cardText").innerHTML = cards[currentCard].question;
+    flipped = false;
+  }
+}
+
+function nextCard() {
+  currentCard = (currentCard + 1) % cards.length;
+  showCard();
+}
+
+function previousCard() {
+  currentCard = (currentCard - 1 + cards.length) % cards.length;
+  showCard();
+}
+function giveFeedback(answer) {
+  if (answer === "yes") {
+    document.getElementById("feedbackMessage").innerHTML = "Thank you! Glad it helped.";
+  } else {
+    document.getElementById("feedbackMessage").innerHTML = "Thanks! I’ll improve this card.";
+  }
+}
+</script>
+
+</body>
+</html>
